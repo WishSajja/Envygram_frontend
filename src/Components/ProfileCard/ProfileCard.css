@@ -1,0 +1,51 @@
+.ProfileCard{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    border-radius: 20px;
+    background-color: whitesmoke;
+    overflow: hidden;
+}
+
+.ProflieImages{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.ProflieImages>img:nth-of-type(1){
+    width: 100%;
+}
+
+.ProflieImages>img:nth-of-type(2){
+    width: 6rem;
+    border-radius: 50%;
+    position: absolute;
+    top: 3.2rem;
+    box-shadow: var(--profileShadow);
+}
+
+.ProfileName{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3.0rem;
+}
+
+.ProfilName>span:nth-of-type(1){
+    font-weight: bold;
+}
+
+.FollowStatus{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.FollowStats{
+    display: flex;
+    justify-content: center;
+}
