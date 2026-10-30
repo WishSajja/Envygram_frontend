@@ -1,6 +1,7 @@
 import "./Profileside.css";
 import LogoSearch from "../LogoSearch/LogoSearch";
 import ProfileCard from "../ProfileCard/ProfileCard";
+import FollowersCard from "../FollowersCard/FollowersCard";
 
 const Profileside = () => {
   return (
@@ -8,6 +9,7 @@ const Profileside = () => {
       <div className="Profileside">
         <LogoSearch />
         <ProfileCard />
+        <FollowersCard />
       </div>
     </>
   );

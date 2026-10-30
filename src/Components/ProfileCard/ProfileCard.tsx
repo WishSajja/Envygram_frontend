@@ -10,28 +10,28 @@ const ProfileCard = () => {
           <img src={Cover} alt="" />
           <img src={Profile} alt="" />
         </div>
-        <div className="ProfilName">
+        <div className="ProfileName">
           <span>Wish Sajja</span>
           <span>Senoir backend Engineer</span>
         </div>
 
         <div className="FollowStatus">
           <hr />
-          <div className="FollowStats">
+          <div>
             <div className="follow">
               <span>340069</span>
               <span>Followers</span>
             </div>
             <div className="vertical-line"></div>
-            <div className="following"></div>
-
-            <div className="following">
+            <div className="follow">
               <span>23</span>
               <span>Following</span>
             </div>
           </div>
           <hr />
         </div>
+
+        <span>My Profile</span>
       </div>
     </>
   );

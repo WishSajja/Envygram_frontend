@@ -29,3 +29,22 @@
   background: #a6ddf0;
   filter: blur(72px);
 }
+
+.button{
+  height: 1.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--buttonBg);
+  transition: all 0.1s ease-out;
+}
+
+.button:hover{
+  cursor: pointer;
+  color: var(--orange);
+  background: transparent;
+  border: 2px solid var(--orange);
+}

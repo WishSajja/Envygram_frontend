@@ -1,3 +1,4 @@
+import PostSide from "../../Components/PostSide/PostSide";
 import Profileside from "../../Components/Profile/ProfileSide";
 import "./Home.css";
 
@@ -6,9 +7,7 @@ const Home = () => {
     <>
       <div className="Home">
         <Profileside />
-        <div className="postside">
-          <hr />
-        </div>
+        <PostSide />
 
         <div className="rightside">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi,
