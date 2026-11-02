@@ -1,0 +1,97 @@
+.PostShare{
+    display: flex;
+    gap:1rem;
+    background-color: var(--cardColor);
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.PostShare>img:nth-of-type(1){
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.PostText{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.PostText>div:nth-of-type(1){
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    background: var(--inputColor);
+    border-radius: 10px;
+    padding: 0.5rem;
+}
+
+.PostText input{
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 1rem;
+    color: var(--black);
+}
+
+.PostOptions{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.option{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 12px;
+    transition: transform 0.1s linear;
+}
+
+.option:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.ps-button{
+    height: 2rem;
+    padding: 5px;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 12px;
+}
+
+
+.previewImage{
+    position: relative;
+    
+}
+
+.previewImage>svg{
+   color:azure;
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+    transition: transform 0.1s linear;
+    border-radius: 5px;
+}
+
+.previewImage>svg:hover{
+   transform: scale(1.2);
+   background-color:rgba(154, 151, 151, 0.427);
+}
+
+.previewImage>img{
+    width: 100%;
+    max-height: 20rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
