@@ -1,3 +1,4 @@
+import Posts from "../Posts/Posts";
 import PostShare from "../PostShare/PostShare";
 import "./PostSide.css";
 const PostSide = () => {
@@ -5,6 +6,7 @@ const PostSide = () => {
     <>
       <div className="PostSide">
         <PostShare />
+        <Posts />
       </div>
     </>
   );

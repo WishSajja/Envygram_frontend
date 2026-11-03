@@ -1,4 +1,5 @@
 import Home from "./pages/home/Home";
+import Profile from "./pages/ProfilePage/ProfilePage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           }}
         ></div>
         <Home />
+        {/* <Profile /> */}
       </div>
     </>
   );

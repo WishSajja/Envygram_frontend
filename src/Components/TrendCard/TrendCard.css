@@ -1,0 +1,28 @@
+.TrendCard{
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+    padding-left: 2rem;
+    background-color: var(--cardColor);
+    border-radius: 1rem;
+}
+
+.trend{
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.trend:hover{
+    cursor: pointer;
+}
+
+.trend>span:nth-of-type(1){
+    font-weight: bold;
+}
+
+.trend>span:nth-of-type(2){
+    font-size: 13px;
+}
+

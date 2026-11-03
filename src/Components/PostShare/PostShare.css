@@ -17,8 +17,10 @@
 .PostText{
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     flex-direction: column;
     gap: 0.5rem;
+    margin-right: 1rem;
 }
 
 .PostText>div:nth-of-type(1){

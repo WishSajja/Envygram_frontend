@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@iconscout/react-unicons": "^2.2.5",
+    "axios": "^1.21.0",
     "boostrap": "^2.0.0",
     "bootstrap": "^5.3.8",
     "immer": "^11.2.9",

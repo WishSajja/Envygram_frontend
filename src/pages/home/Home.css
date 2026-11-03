@@ -1,31 +1,31 @@
 .Home{
     position: relative;
     display: grid;
-    grid-template-columns: 18rem minmax(0, 1fr) 20rem;
+    grid-template-columns: 18rem auto 20rem;
     gap: 1rem;
 }
 
 /* tablet */
 
-@media (max-width: 1000px){
-    .Home{
-    grid-template-columns: 17rem minmax(0, 1fr);
- } 
-
- .rightside{
+@media (max-width: 900px){
+ .RightSide{
     display: none;
  }
 
+   .Home{
+    grid-template-columns: 17rem auto;
+ } 
+
 }
    /* mobile */
- @media (max-width: 320px){
-    /* .Home{
-    grid-template-columns: minmax(0, 1fr);
-   }  */
-
- .postside{
+ @media (max-width: 600px){
+ .Profileside{
     display: none;
    }
+
+    .Home{
+    grid-template-columns: 1fr;
+   } 
 }
 
  

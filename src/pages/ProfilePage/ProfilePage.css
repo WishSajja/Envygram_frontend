@@ -1,0 +1,31 @@
+.Profile{
+    position: relative;
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr) 20rem;
+    gap: 1rem;
+}
+
+/* tablet */
+
+@media (max-width: 1000px){
+    .Profile{
+    grid-template-columns: 17rem minmax(0, 1fr);
+ }
+
+ .ProfileRight{
+    display: none;
+ }
+}
+
+   /* mobile */
+ @media (max-width: 320px){
+    .Home{
+    grid-template-columns: minmax(0, 1fr);
+   } 
+
+ .ProfileCentre{
+    display: none;
+   }
+}
+
+
