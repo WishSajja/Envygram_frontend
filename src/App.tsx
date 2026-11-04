@@ -1,3 +1,4 @@
+import Auth from "./pages/Auth/Auth";
 import Home from "./pages/home/Home";
 import Profile from "./pages/ProfilePage/ProfilePage";
 
@@ -19,8 +20,9 @@ function App() {
             left: "-8rem",
           }}
         ></div>
-        <Home />
+        {/* <Home /> */}
         {/* <Profile /> */}
+        <Auth />
       </div>
     </>
   );

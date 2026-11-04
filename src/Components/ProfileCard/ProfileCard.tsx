@@ -3,12 +3,20 @@ import Cover from "../../img/cover.jpg";
 import Profile from "../../img/profileImg.jpg";
 
 const ProfileCard = () => {
+  const ProfilePage: boolean = true;
   return (
     <>
       <div className="ProfileCard">
         <div className="ProflieImages">
           <img src={Cover} alt="" />
-          <img src={Profile} alt="" />
+          <img
+            src={Profile}
+            alt=""
+            style={{
+              top: ProfilePage ? "10rem" : "3.2rem",
+              width: ProfilePage ? "7.3rem" : "6rem",
+            }}
+          />
         </div>
         <div className="ProfileName">
           <span>Wish Sajja</span>
@@ -20,18 +28,27 @@ const ProfileCard = () => {
           <div>
             <div className="follow">
               <span>340069</span>
-              <span>Followers</span>
+              <span>Following</span>
             </div>
             <div className="vertical-line"></div>
             <div className="follow">
               <span>23</span>
-              <span>Following</span>
+              <span>Followers</span>
             </div>
+
+            {ProfilePage && (
+              <>
+                <div className="vertical-line"></div>
+                <div className="follow">
+                  <span>2</span>
+                  <span>Posts</span>
+                </div>
+              </>
+            )}
           </div>
           <hr />
         </div>
-
-        <span>My Profile</span>
+        {!ProfilePage && <span>My Profile</span>}
       </div>
     </>
   );

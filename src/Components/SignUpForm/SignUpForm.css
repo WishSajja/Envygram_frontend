@@ -1,0 +1,48 @@
+/* .SignUpForm{
+    background-color: var(--cardColor);
+    border-radius: 1rem;
+} */
+.infoform{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.infoInput{
+    border: none;
+    outline: none;
+    background-color: var(--inputColor);
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+}
+
+.infoform>div{
+    display: flex;
+    gap: 1rem;
+    height: 0.1rem;
+    width: 90%;
+    padding: 1rem;
+}
+
+.infoButton{
+    width: 6rem;
+    height: 2rem;
+    align-self: flex-end;
+}
+
+
+.authForm{
+    background-color: var(--cardColor);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+.authForm>div{
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin: 0.3rem;
+}

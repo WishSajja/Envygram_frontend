@@ -4,7 +4,7 @@ import Share from "../../img/share.png";
 import Heart from "../../img/like.png";
 import NotLike from "../../img/notlike.png";
 
-interface Postdata {
+export interface Postdata {
   img: string;
   name: string;
   desc: string;
@@ -27,7 +27,9 @@ const Post = ({ Data }: PostProps) => {
           <img src={Comment} alt="" />
           <img src={Share} alt="" />
         </div>
-        <span>{Data.likes} likes</span>
+        <span style={{ color: "var(--gray)", fontSize: "12px" }}>
+          {Data.likes} likes
+        </span>
 
         <div className="detail">
           <span>

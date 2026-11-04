@@ -1,9 +1,16 @@
-import "./ProfileLeft.css";
+import FollowersCard from "../FollowersCard/FollowersCard";
+import InfoCard from "../InfoCard/InfoCard";
+import LogoSearch from "../LogoSearch/LogoSearch";
+// import "./ProfileLeft.css";
 
 const ProfileLeft = () => {
   return (
     <>
-      <div className="ProfileLeft">ProfileLeft</div>
+      <div className="Profileside">
+        <LogoSearch />
+        <InfoCard />
+        <FollowersCard />
+      </div>
     </>
   );
 };
