@@ -1,6 +1,10 @@
 import "./SignUpForm.css";
+import { UilEye } from "@iconscout/react-unicons";
+import { UilEyeSlash } from "@iconscout/react-unicons";
+import { useState } from "react";
 
 const SignUpForm = () => {
+  const [showpassword, setShowpassword] = useState(false);
   return (
     <>
       <div className="SignUpForm">
@@ -31,28 +35,52 @@ const SignUpForm = () => {
           </div>
 
           <div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                padding: "5px",
+                backgroundColor: "var(--inputColor)",
+                borderRadius: "8px",
+              }}
+            >
+              <input
+                type={!showpassword ? "password" : "text"}
+                placeholder="Password"
+                className="infoInput"
+                name="Password"
+                autoComplete="new-password"
+                required
+              />
+              <div
+                onClick={() => setShowpassword(!showpassword)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {!showpassword ? <UilEye /> : <UilEyeSlash />}
+              </div>
+            </div>
             <input
-              type="number"
-              placeholder="Password"
-              className="infoInput"
-              name="firstname"
-            />
-            <input
-              type="number"
+              type="password"
               placeholder="Confirm Password"
               className="infoInput"
-              name="lastname"
+              name="ConfirmPassword"
+              autoComplete="new-password"
+              required
             />
           </div>
 
-          <div>
-            <span style={{ fontSize: "12px" }}>
-              Already have an account. LogIn!
-            </span>
-          </div>
           <button className="button infoButton" type="submit">
             Sign Up
           </button>
+          <div>
+            <span style={{ fontSize: "12px", marginTop: "0" }}>
+              Already have an account? Log in!
+            </span>
+          </div>
         </form>
       </div>
     </>

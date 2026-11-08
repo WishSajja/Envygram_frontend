@@ -53,6 +53,7 @@ const PostShare = () => {
               <input
                 type="file"
                 name="image"
+                accept="image/*"
                 ref={ImageRef}
                 onChange={onImageChange}
               />
