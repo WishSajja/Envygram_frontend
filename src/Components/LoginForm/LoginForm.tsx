@@ -1,64 +1,65 @@
-import { UilEye } from "@iconscout/react-unicons";
-import { UilEyeSlash } from "@iconscout/react-unicons";
+import { UilEye, UilEyeSlash } from "@iconscout/react-unicons";
 import { useState } from "react";
+import "./LoginForm.css";
 
-const LoginForm = () => {
-  const [showpassword, setShowpassword] = useState(false);
+interface LoginFormProps {
+  onSignUpClick?: () => void;
+}
+
+const LoginForm = ({ onSignUpClick }: LoginFormProps) => {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <>
-      <div className="a-right">
-        <form className="infoForm authForm">
-          <h3 style={{ textAlign: "center" }}>Log In</h3>
-          <div style={{ width: "100%" }}>
-            <input
-              type="text"
-              placeholder="Username"
-              className="infoInput"
-              name="username"
-            />
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "5px",
-              backgroundColor: "var(--inputColor)",
-              borderRadius: "8px",
-            }}
+    <div className="login-card">
+      <form className="login-form">
+        <h3>Log In</h3>
+
+        <input
+          type="text"
+          placeholder="Username"
+          className="login-input"
+          name="username"
+          autoComplete="username"
+          required
+        />
+
+        <div className="login-password">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            className="login-input"
+            name="password"
+            autoComplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            className="login-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
           >
-            <input
-              type={!showpassword ? "password" : "text"}
-              className="infoInput"
-              placeholder="Password"
-              name="password"
-            />
-            <div
-              onClick={() => {
-                setShowpassword(!showpassword);
-              }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {!showpassword ? <UilEye /> : <UilEyeSlash />}
-            </div>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <span style={{ fontSize: "12px" }}>
-              Don't have an account Sign up
-            </span>
+            {showPassword ? <UilEyeSlash /> : <UilEye />}
+          </button>
+        </div>
+
+        <div className="login-footer">
+          <span className="login-signup">
+            Don't have an account?{" "}
             <button
-              className="button"
-              style={{ width: "5.5rem", height: "2.5rem" }}
+              type="button"
+              className="login-link"
+              onClick={onSignUpClick}
             >
-              Login
+              Sign up
             </button>
-          </div>
-        </form>
-      </div>
-    </>
+          </span>
+
+          <button type="submit" className="login-button">
+            Login
+          </button>
+        </div>
+      </form>
+    </div>
   );
 };
 

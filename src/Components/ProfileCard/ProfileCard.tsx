@@ -12,10 +12,10 @@ const ProfileCard = () => {
           <img
             src={Profile}
             alt=""
-            style={{
-              top: ProfilePage ? "10rem" : "3.2rem",
-              width: ProfilePage ? "7.3rem" : "6rem",
-            }}
+            // style={{
+            //   top: ProfilePage ? "10rem" : "3.2rem",
+            //   width: ProfilePage ? "7.3rem" : "6rem",
+            // }}
           />
         </div>
         <div className="ProfileName">

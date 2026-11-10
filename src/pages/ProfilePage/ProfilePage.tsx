@@ -15,7 +15,9 @@ const Profile = () => {
           <PostShare />
           <Posts />
         </div>
-        <RightSide />
+        <div className="ProfileRight">
+          <RightSide />
+        </div>
       </div>
     </>
   );

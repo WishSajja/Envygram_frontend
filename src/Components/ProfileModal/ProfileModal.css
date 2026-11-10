@@ -1,0 +1,118 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
+.profile-modal {
+  width: 100%;
+  min-height: 100vh;
+  padding: 75px 6%;
+  position: relative;
+  background: white;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  color: #888;
+  cursor: pointer;
+}
+
+.profile-modal h2 {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 65px;
+  color: #222;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.input-row {
+  display: flex;
+  gap: 20px;
+}
+
+.profile-form input:not([type="file"]) {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  outline: none;
+  border-radius: 9px;
+  background: #eef0f0;
+  font-size: 16px;
+}
+
+.profile-form input:focus {
+  outline: 1px solid #ff902b;
+}
+
+.image-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.image-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.image-input label {
+  font-size: 18px;
+}
+
+.image-input input {
+  max-width: 100%;
+}
+
+.update-btn {
+  align-self: flex-end;
+  padding: 12px 35px;
+  border: none;
+  border-radius: 10px;
+  background: #ff922b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.update-btn:hover {
+  background: #ed7814;
+}
+
+@media (max-width: 650px) {
+  .profile-modal {
+    padding: 65px 5% 30px;
+  }
+
+  .profile-modal h2 {
+    margin-bottom: 35px;
+  }
+
+  .input-row,
+  .image-row {
+    flex-direction: column;
+  }
+
+  .image-input {
+    flex-wrap: wrap;
+  }
+}

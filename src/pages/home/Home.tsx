@@ -1,23 +1,22 @@
 import PostSide from "../../Components/PostSide/PostSide";
-import Profileside from "../../Components/Profile/ProfileSide";
+import ProfileSide from "../../Components/Profile/ProfileSide";
 import RightSide from "../../Components/RightSide/RightSide";
 import "./Home.css";
 
 const Home = () => {
   return (
-    <>
-      <div className="Home">
-        <div className="Profileside">
-          <Profileside />
-        </div>
-        <div className="PostSide">
-          <PostSide />
-        </div>
-        <div className="RightSide">
-          <RightSide />
-        </div>
+    <div className="Home">
+      <div className="Home-left">
+        <ProfileSide />
       </div>
-    </>
+      <div className="Home-centre">
+        <PostSide />
+      </div>
+      <div className="Home-right">
+        <RightSide />
+      </div>
+    </div>
   );
 };
+
 export default Home;

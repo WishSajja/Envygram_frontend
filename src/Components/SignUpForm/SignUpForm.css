@@ -1,50 +1,112 @@
-/* .SignUpForm{
-    background-color: var(--cardColor);
-    border-radius: 1rem;
-} */
-.infoform{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    /* gap: 0rem; */
+.signup-card {
+  width: 100%;
+  max-width: 31rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1.5rem;
+  color: #1f2037;
+  box-sizing: border-box;
 }
 
-.infoInput{
-    border: none;
-    outline: none;
-    background-color: var(--inputColor);
-    border-radius: 8px;
-    padding:1rem;
-    flex: 1;
+.signup-card *,
+.signup-card *::before,
+.signup-card *::after {
+  box-sizing: border-box;
 }
 
-.infoform>div{
-    display: flex;
-    gap: 0.5rem;
-    height: 5rem;
-    width: 90%;
-    padding: 30px;
-
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
-.infoButton{
-    width: 90%;
-    height: 3.5rem;
-    align-self: center;
-    justify-self: center;
+.signup-form h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
 }
 
-
-.authForm{
-    background-color: var(--cardColor);
-    border-radius: 1rem;
-    padding: 1rem;
+/* first + last name side by side */
+.signup-row {
+  display: flex;
+  gap: 0.6rem;
 }
 
-.authForm>div{
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    margin: 0.3rem;
+.signup-row .signup-input {
+  flex: 1;
+}
+
+/* every input and the password box share the same height */
+.signup-card {
+  --field-height: 3rem;
+}
+
+.signup-input {
+  flex: none; /* flex: 1 in a column ignored the height and shrank inputs */
+  width: 100%;
+  min-width: 0;
+  height: var(--field-height);
+  padding: 0 1rem;
+  border: none;
+  outline: none;
+  border-radius: 0.75rem;
+  background: var(--inputColor, #f3f3f3);
+  font-size: 1rem;
+  font-family: inherit;
+  color: inherit;
+}
+
+.signup-input:focus-visible {
+  box-shadow: 0 0 0 2px rgba(249, 95, 53, 0.4);
+}
+
+/* password input + eye button in one box */
+.signup-password {
+  display: flex;
+  align-items: center;
+  height: var(--field-height);
+  background: var(--inputColor, #f3f3f3);
+  border-radius: 0.75rem;
+}
+
+.signup-password .signup-input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+}
+
+.signup-toggle {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.75rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.signup-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #d93025;
+}
+
+.signup-button {
+  height: var(--field-height);
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(98.63deg, #f9a225 0%, #f95f35 100%);
+  color: #fff;
+  font-size: 1.05rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.signup-button:hover {
+  opacity: 0.9;
+}
+
+.signup-login {
+  font-size: 0.9rem;
 }

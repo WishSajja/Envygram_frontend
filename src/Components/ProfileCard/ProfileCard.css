@@ -1,97 +1,149 @@
-.ProfileCard{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    position: relative;
-    border-radius: 20px;
-    background-color: var(--cardColor);
-    overflow: hidden;
+.ProfileCard {
+  /* Avatar size is a share of the card width (capped), not of the screen */
+  --avatar-size: min(22%, 6rem);
+
+  container-type: inline-size;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  border-radius: 20px;
+  background-color: var(--cardColor);
+  overflow: hidden;
 }
 
-.ProflieImages{
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+/* bigger avatar on the profile page (replaces the inline style) */
+.ProfileCard.isProfilePage {
+  --avatar-size: min(24%, 7.3rem);
 }
 
-.ProflieImages>img:nth-of-type(1){
-    width: 100%;
+/* ---------- cover + avatar ---------- */
+.ProflieImages {
+  position: relative;
+  width: 100%;
+  /* the wrapper is exactly as tall as the cover, so 100% below = the cover's lower edge.
+     This margin only reserves room for the avatar's lower half so the name clears it. */
+  margin-bottom: calc(var(--avatar-size) / 2);
 }
 
-.ProflieImages>img:nth-of-type(2){
-    width: 6rem;
-    border-radius: 50%;
-    position: absolute;
-    top: 3.2rem;
-    box-shadow: var(--profileShadow);
+.ProflieImages > img:nth-of-type(1) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1; /* cover scales in proportion to the card width */
+  max-height: 14rem; /* but never gets too tall on wide cards */
+  object-fit: cover;
 }
 
-.ProfileName{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 3.0rem;
-
+/* The avatar's own centre is placed on the cover's lower edge:
+   top: 100% puts its top edge on the line, then translate(-50%, -50%) moves it back
+   by half of ITS OWN width and height. This is exact at any size, whatever the aspect
+   ratio. (!important so an old inline style="top: ..." can't override it.) */
+.ProflieImages > img:nth-of-type(2) {
+  position: absolute;
+  left: 50%;
+  top: 100% !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%);
+  width: var(--avatar-size) !important;
+  height: auto;
+  aspect-ratio: 1 / 1; /* always a circle */
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--profileShadow);
 }
 
-.ProfilName>span:nth-of-type(1){
-    font-weight: bolder;
+/* ---------- name ---------- */
+.ProfileName {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.FollowStatus{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
+.ProfileName > span:nth-of-type(1) {
+  font-weight: bolder;
+  font-size: clamp(1rem, 4.5cqw, 1.2rem);
 }
 
-.FollowStatus>hr{
-    width: 85%;
-    border: 1px solid var(--hrColor)
+.ProfileName > span:nth-of-type(2) {
+  font-size: clamp(0.8rem, 3.5cqw, 0.95rem);
 }
 
-.FollowStatus>div{
-    display: flex;
-    gap: 1.5rem;
-    justify-content: space-around;
-    align-items: center;
+/* ---------- follow stats ---------- */
+.FollowStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-.vertical-line{
-    height: 20%;
-    transform: rotate(90);
+.FollowStatus > hr {
+  width: 85%;
+  margin: 0;
+  border: 1px solid var(--hrColor);
 }
 
-.follow{
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    justify-content: center;
-    align-items: center;
+.FollowStatus > div {
+  display: flex;
+  gap: clamp(0.75rem, 5cqw, 1.5rem);
+  justify-content: space-around;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 0.5rem;
 }
 
-.follow>span:nth-of-type(1){
-    font-weight: bold;
+.follow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
 }
 
-.follow>span:nth-of-type(2){
-    color: var(--gray);
-    font-size: 13px;
+.follow > span:nth-of-type(1) {
+  font-weight: bold;
+  font-size: clamp(0.9rem, 4cqw, 1rem);
 }
 
-.vertical-line{
-    height: 150%;
-    border-left: 2px solid var(--hrColor);
+.follow > span:nth-of-type(2) {
+  color: var(--gray);
+  font-size: clamp(0.7rem, 3cqw, 13px);
 }
 
-.ProfileCard>span{
-    font-weight: bold;
-    color: orange;
-    align-self: center;
-    margin-bottom: 1rem;
-    cursor: pointer;
+.vertical-line {
+  flex-shrink: 0;
+  align-self: center;
+  height: 2.25rem;
+  border-left: 2px solid var(--hrColor);
 }
+
+/* ---------- "My Profile" link ---------- */
+.ProfileCard > span {
+  font-weight: bold;
+  color: orange;
+  align-self: center;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+/* when the stats row is the last thing in the card, give it breathing room */
+.FollowStatus {
+  padding-bottom: 0.25rem;
+}
+
+/* ---------- very narrow card: avatar too small to be useful, hide it ---------- */
+/* @container (max-width: 16rem) {
+  .ProflieImages {
+    margin-bottom: 0;
+  }
+
+  .ProflieImages > img:nth-of-type(2) {
+    display: none;
+  }
+} */

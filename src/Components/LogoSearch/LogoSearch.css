@@ -1,32 +1,70 @@
-.LogoSearch{
-    display: flex;
-    gap: 0.75rem;
+.LogoSearch {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 0.75rem);
+  width: 100%;
+  min-width: 0; /* lets it shrink inside a flex or grid parent */
 }
 
-.search{
-    display: flex;
-    background: var(--inputColor);
-    border-radius: 10px;
-    padding: 5px;
+/* logo keeps its shape and never gets squeezed by the search box */
+.LogoSearch > img {
+  flex-shrink: 0;
+  width: clamp(2.25rem, 7vw, 3rem);
+  height: clamp(2.25rem, 7vw, 3rem);
+  object-fit: contain;
 }
 
-.search>input{
-    background-color: transparent;
-    border: none;
-    outline: none;
+.search {
+  display: flex;
+  align-items: center;
+  flex: 1; /* takes the remaining width */
+  min-width: 0;
+  padding: 5px;
+  background: var(--inputColor);
+  border-radius: 10px;
+  box-sizing: border-box;
 }
 
-.s-icon{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(106.23deg,#f99827,#f95f35 100%);
-    padding: 5px;
-    border-radius: 4px;
-    color: white;
-
+.search:focus-within {
+  box-shadow: 0 0 0 2px rgba(249, 95, 53, 0.4);
 }
 
-.s-icon:hover{
-    cursor: pointer;
+.search > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0; /* inputs have a default width that stops them shrinking */
+  padding: 0 0.5rem;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1rem; /* 16px minimum, so iOS won't zoom on focus */
+}
+
+.s-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: clamp(0.3rem, 1.5vw, 0.4rem);
+  background: linear-gradient(106.23deg, #f99827, #f95f35 100%);
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.s-icon:hover {
+  opacity: 0.9;
+}
+
+/* very narrow screens: slightly tighter */
+@media (max-width: 360px) {
+  .LogoSearch {
+    gap: 0.4rem;
+  }
+
+  .search > input {
+    padding: 0 0.35rem;
+  }
 }

@@ -1,53 +1,131 @@
-.Auth{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-    height: 100vh;
-    position: relative;
+.Auth {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100vh;
+  min-height: 100dvh; /* accounts for mobile browser toolbars */
+  padding: 2rem;
+  position: relative;
+  box-sizing: border-box;
+  }
+
+/* ---------- left side ---------- */
+.a-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 44rem;
 }
 
-/* .Auth>div{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-} */
-
-/* left side */
-.a-left{
-    gap: 2rem;
+.a-left > img {
+  width: clamp(3rem, 8vw, 4rem);
+  height: clamp(3rem, 8vw, 4rem);
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
-.a-left>img{
-    width: 4rem;
-    height:4rem;
+.webName {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
 }
 
-.webName{
-    display: flex;
+.webName > h1 {
+  margin: 0;
+  padding-bottom: 0.15em; /* fixes the clipped y and g */
+  line-height: 1.2;
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  color: red; /* fallback only */
+  background-image: var(--buttonBg);
+  background-size: 100%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.webName > h6 {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #1f2037;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- right side (form card) ---------- */
+.Auth > .login-card {
+  flex: 0 1 31rem;
+  min-width: 0;
+}
+
+/* ---------- tablets and small laptops ---------- */
+@media (max-width: 1024px) {
+  .a-left {
+    max-width: 28rem;
+  }
+}
+
+/* ---------- stack: tablets portrait and phones ---------- */
+@media (max-width: 800px) {
+  .Auth {
     flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
+    justify-content: center;
     gap: 2rem;
+  }
+
+  .a-left {
+    flex: 0 0 auto;
+    flex-direction: column;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .webName {
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .Auth > .login-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 31rem;
+  }
 }
 
+/* ---------- small phones ---------- */
+@media (max-width: 480px) {
+  .Auth {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
 
-.webName>h1{
-    font-size: 3rem;
-    color: red;
-
-    /* Create the gradient. */
-background-image: var(--buttonBg);
-
-background-size: 100%;
-background-repeat: repeat;
-
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
--moz-background-clip: text;
--moz-text-fill-color: transparent;
+  .Auth > .login-card {
+    padding: 1.5rem 1.25rem 2rem;
+  }
 }
 
-.webName>h6{
-    font-size: 0.85rem;
+/* ---------- short landscape screens ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .Auth {
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .a-left {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .webName {
+    align-items: flex-start;
+  }
 }

@@ -1,6 +1,5 @@
-import { useDisclosure } from "@mantine/hooks";
-import { Modal, Button } from "@mantine/core";
-
+import { Modal } from "@mantine/core";
+import "./ProfileModal.css";
 interface ProfileModalProps {
   Opened: boolean;
   close: () => void;
@@ -9,89 +8,69 @@ interface ProfileModalProps {
 
 const ProfileModal = ({ Opened, close, open }: ProfileModalProps) => {
   return (
-    <>
-      <Modal
-        opened={Opened}
-        onClose={close}
-        // title="Authentication"
-        size="55%"
-        zIndex={3000}
-        overlayProps={{
-          backgroundOpacity: 0.55,
-          blur: 3,
-        }}
-      >
-        <form className="infoForm">
-          <h3>Your Info</h3>
+    <Modal
+      opened={Opened}
+      onClose={close}
+      size="55%"
+      zIndex={3000}
+      overlayProps={{
+        backgroundOpacity: 0.55,
+        blur: 3,
+      }}
+    >
+      <div className="profile-modal">
+        <h2>Your info</h2>
 
-          <div>
-            <input
-              type="text"
-              placeholder="First Name"
-              className="infoInput"
-              name="firstname"
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              className="infoInput"
-              name="lastname"
-            />
-          </div>
-          <div>
-            <input
-              type="text"
-              placeholder="Works at"
-              className="infoInput"
-              name="worksat"
-            />
-          </div>
-          <div>
-            <input
-              type="text"
-              placeholder="Lives in"
-              className="infoInput"
-              name="livesin"
-            />
-            <input
-              type="text"
-              placeholder="Country"
-              className="infoInput"
-              name="Country"
-            />
+        <form
+          className="profile-form"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <div className="input-row">
+            <input type="text" placeholder="First Name" name="firstname" />
+
+            <input type="text" placeholder="Last Name" name="lastname" />
           </div>
 
-          <div>
-            <input
-              type="text"
-              placeholder="Relationship status"
-              className="infoInput"
-              name="status"
-            />
+          <input type="text" placeholder="Works at" name="worksat" />
+
+          <div className="input-row">
+            <input type="text" placeholder="Lives in" name="livesin" />
+
+            <input type="text" placeholder="Country" name="country" />
           </div>
 
-          <div>
-            <input
-              type="text"
-              placeholder="Relationship status"
-              className="infoInput"
-              name="status"
-            />
-          </div>
+          <input type="text" placeholder="Relationship Status" name="status" />
 
-          <div>
-            <div>
-              Profile Image
-              <input type="file" name="profileImg" />
-              Cover Image
-              <input type="file" name="coverImg" />
+          <div className="image-row">
+            <div className="image-input">
+              <label htmlFor="profile-image">Profile Image</label>
+
+              <input
+                type="file"
+                id="profile-image"
+                name="profileImg"
+                accept="image/*"
+              />
+            </div>
+
+            <div className="image-input">
+              <label htmlFor="cover-image">Cover Image</label>
+
+              <input
+                type="file"
+                id="cover-image"
+                name="coverImg"
+                accept="image/*"
+              />
             </div>
           </div>
 
-          <button className="button infoButton">share</button>
+          <button className="update-btn" type="submit">
+            Update
+          </button>
         </form>
-      </Modal>
-    </>
+      </div>
+    </Modal>
   );
 };
 

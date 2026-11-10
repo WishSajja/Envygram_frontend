@@ -1,89 +1,82 @@
-import "./SignUpForm.css";
-import { UilEye } from "@iconscout/react-unicons";
-import { UilEyeSlash } from "@iconscout/react-unicons";
+import { UilEye, UilEyeSlash } from "@iconscout/react-unicons";
 import { useState } from "react";
+import "./SignUpForm.css";
 
 const SignUpForm = () => {
-  const [showpassword, setShowpassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+
   return (
-    <>
-      <div className="SignUpForm">
-        <form action="" className="infoform authForm">
-          <h3>Sign Up</h3>
-          <div>
-            <input
-              type="text"
-              placeholder="First Name"
-              className="infoInput"
-              name="firstname"
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              className="infoInput"
-              name="lastname"
-            />
-          </div>
+    <div className="signup-card">
+      <form className="signup-form">
+        <h3>Sign Up</h3>
 
-          <div>
-            <input
-              type="text"
-              placeholder="UserName"
-              className="infoInput"
-              name="username"
-            />
-          </div>
+        <div className="signup-row">
+          <input
+            type="text"
+            placeholder="First Name"
+            className="signup-input"
+            name="firstName"
+            autoComplete="given-name"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Last Name"
+            className="signup-input"
+            name="lastName"
+            autoComplete="family-name"
+            required
+          />
+        </div>
 
-          <div>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "5px",
-                backgroundColor: "var(--inputColor)",
-                borderRadius: "8px",
-              }}
-            >
-              <input
-                type={!showpassword ? "password" : "text"}
-                placeholder="Password"
-                className="infoInput"
-                name="Password"
-                autoComplete="new-password"
-                required
-              />
-              <div
-                onClick={() => setShowpassword(!showpassword)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {!showpassword ? <UilEye /> : <UilEyeSlash />}
-              </div>
-            </div>
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              className="infoInput"
-              name="ConfirmPassword"
-              autoComplete="new-password"
-              required
-            />
-          </div>
+        <input
+          type="text"
+          placeholder="Username"
+          className="signup-input"
+          name="username"
+          autoComplete="username"
+          required
+        />
 
-          <button className="button infoButton" type="submit">
-            Sign Up
+        <div className="signup-password">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            className="signup-input"
+            name="password"
+            autoComplete="new-password"
+            minLength={8}
+            required
+          />
+          <button
+            type="button"
+            className="signup-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <UilEye /> : <UilEyeSlash />}
           </button>
-          <div>
-            <span style={{ fontSize: "12px", marginTop: "0" }}>
-              Already have an account? Log in!
-            </span>
-          </div>
-        </form>
-      </div>
-    </>
+        </div>
+
+        <input
+          type={showPassword ? "text" : "password"}
+          placeholder="Confirm Password"
+          className="signup-input"
+          name="confirmPassword"
+          autoComplete="new-password"
+          required
+        />
+
+        {error && <p className="signup-error">{error}</p>}
+
+        <button type="submit" className="signup-button">
+          Sign Up
+        </button>
+
+        <span className="signup-login">Already have an account? Log in!</span>
+      </form>
+    </div>
   );
 };
 
