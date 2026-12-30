@@ -1,0 +1,136 @@
+.envygram-loader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  padding: 2rem 1.25rem;
+  background-color: #f4f6f8;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.envygram-loader--fullscreen {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  z-index: 9999;
+}
+
+/* Soft radial sky-blue glow inspired by the splash card */
+.envygram-loader__glow {
+  position: absolute;
+  width: min(560px, 90vw);
+  height: min(560px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(135, 206, 250, 0.35) 0%,
+    rgba(186, 230, 253, 0.14) 45%,
+    rgba(244, 246, 248, 0) 72%
+  );
+  pointer-events: none;
+  animation: envygramGlowBreathe 3.2s ease-in-out infinite;
+}
+
+.envygram-loader__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 420px;
+}
+
+/* Clean Bird Icon */
+.envygram-loader__bird {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0.85rem;
+  filter: drop-shadow(0 6px 14px rgba(243, 82, 8, 0.22));
+  animation: envygramFloat 2s ease-in-out infinite;
+}
+
+/* Brand title matching your orange gradient */
+.envygram-loader__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fca311 0%, #f97316 50%, #f35208 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Single loading indicator track */
+.envygram-loader__track {
+  width: min(220px, 65vw);
+  height: 4px;
+  background: rgba(17, 24, 39, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.envygram-loader__bar {
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fca311, #f35208);
+  animation: envygramSlide 1.4s ease-in-out infinite;
+}
+
+/* Tagline */
+.envygram-loader__tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.45;
+}
+
+/* Animations */
+@keyframes envygramFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+
+@keyframes envygramSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  50% {
+    transform: translateX(65%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes envygramGlowBreathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .envygram-loader__bird,
+  .envygram-loader__glow {
+    animation: none;
+  }
+}

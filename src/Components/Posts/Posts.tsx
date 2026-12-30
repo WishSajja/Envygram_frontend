@@ -1,13 +1,19 @@
 import "./Posts.css";
-import { PostsData } from "../../Data/PostData";
 import Post from "../Post/Post";
+import { type Postdata } from "../../hooks/usePosts";
 
-const Posts = () => {
+interface PostshareProps {
+  // refreshKey: number;
+  onPostCreated: () => void;
+  postsData: Postdata[];
+}
+
+const Posts = ({ onPostCreated, postsData }: PostshareProps) => {
   return (
     <>
       <div className="Posts">
-        {PostsData.map((post, index) => (
-          <Post Data={post} key={index} />
+        {postsData.map((post) => (
+          <Post Data={post} key={post.id} onPostCreated={onPostCreated} />
         ))}
       </div>
     </>

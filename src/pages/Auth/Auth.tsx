@@ -1,7 +1,7 @@
 import "./Auth.css";
 import Logo from "../../img/logo.png";
-import SignUpForm from "../../Components/SignUpForm/SignUpForm";
-import LoginForm from "../../Components/LoginForm/LoginForm";
+import SignUpForm from "../SignUpForm/SignUpForm";
+import LoginForm from "../LoginForm/LoginForm";
 const Auth = () => {
   return (
     <>
@@ -13,7 +13,7 @@ const Auth = () => {
           <h1>Envygram</h1>
           <h6>Bringing you closer to the people and things you love</h6>
         </div>
-        {/* <SignUpForm /> */}
+        <SignUpForm />
         <LoginForm />
       </div>
     </>

@@ -1,21 +1,73 @@
 import "./FollowersCard.css";
-import { Followers } from "../../Data/Followers";
+import { getAllUsers, type UserListData } from "../../hooks/useUsers";
+import { useContext, useEffect, useState } from "react";
+import { UserContext } from "../../context/usercontext";
 
-const FollowersCard = () => {
+interface FollowersCardProps {
+  // users: UserListData[];
+  handleFollow: (userId: string) => void;
+}
+
+const FollowersCard = ({ handleFollow }: FollowersCardProps) => {
+  const { setRefreshKey, loggedInUserData, refreshKey } =
+    useContext(UserContext);
+
+  const [users, setusers] = useState<UserListData[]>([]);
+  // const [isLoading, setisLoading] = useState(false);
+
+  // fetch Users
+  useEffect(() => {
+    const fetchUsers = async () => {
+      if (!loggedInUserData?.id) return;
+
+      try {
+        // setisLoading(true);
+        const data = await getAllUsers();
+        setusers(data);
+        // setisLoading(false);
+      } catch (error) {
+        console.error("Failed to fetch Users:", error);
+      }
+    };
+
+    fetchUsers();
+    setRefreshKey(7);
+  }, [loggedInUserData, refreshKey]);
+  console.log(users);
   return (
     <>
       <div className="followerCard">
-        <h3>Who is following you</h3>
-        {Followers.map((follower, index) => (
-          <div className="follower">
+        <h3>People/Suggestions</h3>
+        {users?.map((user, index) => (
+          <div className="follower" key={index}>
             <div>
-              <img src={follower.image} className="followerImg" />
+              <img
+                src={user.profilePicture ?? undefined}
+                className="followerImg"
+              />
               <div className="name">
-                <span>{follower.name}</span>
-                <span>@{follower.username}</span>
+                <span>
+                  {user.firstName} {user.lastName}
+                </span>
+                <span>@{user.userName}</span>
               </div>
             </div>
-            <button className="button fc-button">Follow</button>
+            <button
+              className={
+                user.isFollowedByCurrentUser
+                  ? "button unfollow"
+                  : "button fc-button"
+              }
+              onClick={() => {
+                handleFollow(user.id);
+              }}
+            >
+              {user.isFollowedByCurrentUser
+                ? "Unfollow"
+                : // : isLoading
+                  // ? "........"
+                  "Follow"}
+            </button>
           </div>
         ))}
       </div>

@@ -1,23 +1,57 @@
 import "./RightSide.css";
 import Home from "../../img/home.png";
-import Notification from "../../img/noti.png";
-import Comment from "../../img/comment.png";
-import { UilSetting } from "@iconscout/react-unicons";
 import TrendCard from "../TrendCard/TrendCard";
 import { useDisclosure } from "@mantine/hooks";
 import ShareModal from "../ShareModal/ShareModal";
+import { useNavigate } from "react-router";
+import { Bell, Bolt, MessageSquareText } from "lucide-react";
+import { Tooltip } from "@mantine/core";
 
 const RightSide = () => {
+  // console.log(import.meta.env.ENVYGRAM_API_URL); // Log the API URL to the console
   const [opened, { open, close }] = useDisclosure(false);
+  const navigate = useNavigate();
 
   return (
     <>
       <div className="RightSide">
         <div className="navIcons">
-          <img src={Home} alt="" />
-          <UilSetting />
-          <img src={Notification} alt="" />
-          <img src={Comment} alt="" />
+          <Tooltip label="Home" withArrow position="bottom" color="#93918fcb">
+            <img
+              className="navIcon"
+              src={Home}
+              alt=""
+              onClick={() => navigate("/")}
+            />
+          </Tooltip>
+          <Tooltip
+            label="Settings"
+            withArrow
+            position="bottom"
+            color="#93918fcb"
+          >
+            <Bolt />
+          </Tooltip>
+
+          <Tooltip
+            label="Notifications"
+            withArrow
+            position="bottom"
+            color="#93918fcb"
+          >
+            <Bell />
+          </Tooltip>
+
+          <Tooltip
+            label="Messages"
+            withArrow
+            position="bottom"
+            color="#93918fcb"
+          >
+            <MessageSquareText
+              onClick={() => navigate("/chat", { replace: false })}
+            />
+          </Tooltip>
         </div>
         <TrendCard />
 

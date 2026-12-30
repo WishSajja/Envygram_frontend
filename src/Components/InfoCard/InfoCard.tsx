@@ -1,42 +1,88 @@
-import { useState } from "react";
 import "./InfoCard.css";
-import { UilPen } from "@iconscout/react-unicons";
+import {
+  UilPen,
+  UilMapMarker, // Lives in / Location pin icon
+  UilBriefcaseAlt, // Works at / Briefcase icon
+} from "@iconscout/react-unicons";
 import ProfileModal from "../ProfileModal/ProfileModal";
 import { useDisclosure } from "@mantine/hooks";
+import { clearTokens } from "../../services/authTokens";
+import { useContext } from "react";
+import { UserContext } from "../../context/usercontext";
+import { logoutUser } from "../../services/authService";
+import { PersonsHoldingHands } from "lucide-react";
 
 const InfoCard = () => {
+  const { loggedInUserData, setloggedInUserData } = useContext(UserContext);
+
   const [opened, { open, close }] = useDisclosure(false);
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } catch (error) {
+      console.error("Logout request failed:", error);
+    } finally {
+      clearTokens();
+      setloggedInUserData(null);
+    }
+  };
 
   return (
     <>
       <div className="InfoCard">
         <div className="infoHead">
           <h4>Your Info</h4>
-          <div>
-            <UilPen width="2rem" height="1.2rem" onClick={open} />
-            <ProfileModal Opened={opened} close={close} open={open} />
-          </div>
-        </div>
-        <div className="info">
-          <span>
-            <b>Status </b>
-          </span>
-          <span>In relation</span>
-        </div>
-        <div className="info">
-          <span>
-            <b>Lives </b>
-          </span>
-          <span>Mbarara</span>
-        </div>
-        <div className="info">
-          <span>
-            <b>Works at </b>
-          </span>
-          <span>Next Tech</span>
+          <button
+            className="edit-icon-btn"
+            onClick={open}
+            aria-label="Edit Profile"
+          >
+            <UilPen width="1.1rem" height="1.1rem" />
+          </button>
+          <ProfileModal Opened={opened} close={close} open={open} />
         </div>
 
-        <button className="button logout-button">Logout</button>
+        <div className="infoList">
+          <div className="infoRow">
+            <div className="iconContainer statusIcon">
+              <PersonsHoldingHands size="20" />
+            </div>
+            <div className="infoContent">
+              <span className="infoLabel">Status</span>
+              <span className="infoValue">
+                {loggedInUserData?.relationshipStatus || "Not specified"}
+              </span>
+            </div>
+          </div>
+
+          <div className="infoRow">
+            <div className="iconContainer livesIcon">
+              <UilMapMarker size="20" />
+            </div>
+            <div className="infoContent">
+              <span className="infoLabel">Lives</span>
+              <span className="infoValue">
+                {loggedInUserData?.livesIn || "Not specified"}
+              </span>
+            </div>
+          </div>
+
+          <div className="infoRow">
+            <div className="iconContainer worksIcon">
+              <UilBriefcaseAlt size="20" />
+            </div>
+            <div className="infoContent">
+              <span className="infoLabel">Works at</span>
+              <span className="infoValue">
+                {loggedInUserData?.worksAt || "Not specified"}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button className="button logout-button" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
     </>
   );

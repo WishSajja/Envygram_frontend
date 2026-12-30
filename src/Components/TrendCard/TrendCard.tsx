@@ -6,7 +6,7 @@ const TrendCard = () => {
     <>
       <div className="TrendCard">
         <h3>Trends For You</h3>
-        {TrendData.map((trend, index) => (
+        {TrendData.map((trend) => (
           <div className="trend">
             <span>#{trend.name}</span>
             <span>{trend.shares} shares</span>

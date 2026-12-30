@@ -19,8 +19,9 @@
   flex-shrink: 0;
   width: clamp(2.5rem, 9vw, 3rem);
   height: clamp(2.5rem, 9vw, 3rem);
-  border-radius: 50%;
+  aspect-ratio: 1 / 1; /* always a circle */
   object-fit: cover;
+  border-radius: 50%;
 }
 
 .PostText {

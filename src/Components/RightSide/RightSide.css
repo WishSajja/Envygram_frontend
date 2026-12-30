@@ -13,6 +13,7 @@
 .navIcons>img{
     width: 1.5rem;
     height: 1.5rem;
+    transition: transform 0.2s ease-in-out;
 }
 
 .r-button{
@@ -20,3 +21,20 @@
     width: 80%;
     align-self: center;
 }
+
+.navIcons>svg{
+  transition: transform 0.2s ease-in-out;
+
+}
+
+.navIcons>img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.navIcons>svg:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+
+}
+

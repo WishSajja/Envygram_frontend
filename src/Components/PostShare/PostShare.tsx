@@ -7,13 +7,51 @@ import {
   UilSchedule,
   UilTimes,
 } from "@iconscout/react-unicons";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import {
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import { UserContext } from "../../context/usercontext";
+import { createPost } from "../../hooks/usePosts";
 
-const PostShare = () => {
+interface PostShareProps {
+  onPostCreated: () => void;
+}
+
+interface PendingPost {
+  description: string;
+  idempotencyKey: string;
+}
+
+const PostShare = ({ onPostCreated }: PostShareProps) => {
+  const { loggedInUserData } = useContext(UserContext);
+
+  const [description, setDescription] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
   const imageRef = useRef<HTMLInputElement | null>(null);
 
-  // // free the temporary preview URL when it changes or the component unmounts
+  const generateIdempotencyKey = (): string => {
+    if (typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+
+    return Array.from(bytes)
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+  };
+
+  // Clean up temporary preview URLs.
   useEffect(() => {
     return () => {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -22,15 +60,81 @@ const PostShare = () => {
 
   const onImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) setPreviewUrl(URL.createObjectURL(file));
+
+    if (file) {
+      setImageFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
+    }
   };
 
   const clearImage = () => {
+    setImageFile(null);
     setPreviewUrl("");
-    // reset the input so the same file can be picked again
-    if (imageRef.current) imageRef.current.value = "";
+
+    if (imageRef.current) {
+      imageRef.current.value = "";
+    }
   };
 
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    if (!description.trim() && !imageFile) {
+      setError("Write something or select an image to share.");
+      return;
+    }
+
+    const storageKey = "pending-post";
+
+    try {
+      setIsSubmitting(true);
+      setError("");
+
+      // Recover an existing submission, if one exists.
+      const storedSubmission = sessionStorage.getItem(storageKey);
+
+      let pendingPost: PendingPost;
+
+      if (storedSubmission) {
+        pendingPost = JSON.parse(storedSubmission);
+      } else {
+        pendingPost = {
+          description: description.trim(),
+          idempotencyKey: generateIdempotencyKey(),
+        };
+
+        sessionStorage.setItem(storageKey, JSON.stringify(pendingPost));
+      }
+
+      const formData = new FormData();
+
+      if (pendingPost.description) {
+        formData.append("Description", pendingPost.description);
+      }
+
+      if (imageFile) {
+        formData.append("Image", imageFile);
+      }
+
+      await createPost(formData, pendingPost.idempotencyKey);
+
+      // Clear the form after successful submission.
+      setDescription("");
+      clearImage();
+
+      // Remove the pending submission only after success.
+      sessionStorage.removeItem(storageKey);
+
+      onPostCreated();
+    } catch (error) {
+      console.error("Post submission error:", error);
+      setError("Could not create your post. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   const options = [
     {
       label: "Photo",
@@ -45,14 +149,19 @@ const PostShare = () => {
 
   return (
     <div className="PostShare">
-      <img src={Profileimage} alt="Profile" />
+      <img
+        src={loggedInUserData?.profilePicture || Profileimage}
+        alt="Profile"
+      />
 
-      <div className="PostText">
+      <form className="PostText" onSubmit={handleSubmit}>
         <input
           type="text"
           placeholder="What's happening"
           aria-label="Post text"
           enterKeyHint="send"
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
         />
 
         <div className="PostOptions">
@@ -70,7 +179,11 @@ const PostShare = () => {
             </button>
           ))}
 
-          <button type="button" className="button ps-button">
+          <button
+            type="submit"
+            className="button ps-button"
+            disabled={isSubmitting}
+          >
             Share
           </button>
 
@@ -84,6 +197,8 @@ const PostShare = () => {
           />
         </div>
 
+        {error && <p className="text-danger">{error}</p>}
+
         {previewUrl && (
           <div className="previewImage">
             <button
@@ -94,10 +209,11 @@ const PostShare = () => {
             >
               <UilTimes />
             </button>
+
             <img src={previewUrl} alt="Preview" />
           </div>
         )}
-      </div>
+      </form>
     </div>
   );
 };
